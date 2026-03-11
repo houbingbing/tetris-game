@@ -1,0 +1,63 @@
+<view class="container">
+  <view class="game-wrapper">
+    <canvas 
+      type="2d" 
+      id="gameCanvas" 
+      class="game-canvas"
+      style="width: 300px; height: 600px;">
+    </canvas>
+    
+    <view class="info-panel">
+      <view class="score-box">
+        <text class="label">得分</text>
+        <text class="value">{{score}}</text>
+      </view>
+      
+      <view class="level-box">
+        <text class="label">等级</text>
+        <text class="value">{{level}}</text>
+      </view>
+      
+      <view class="lines-box">
+        <text class="label">消行</text>
+        <text class="value">{{lines}}</text>
+      </view>
+      
+      <view class="next-piece">
+        <text class="label">下一个</text>
+        <canvas 
+          type="2d" 
+          id="nextCanvas" 
+          class="next-canvas"
+          style="width: 100px; height: 100px;">
+        </canvas>
+      </view>
+      
+      <view class="button-group">
+        <button class="btn start-btn" bindtap="startGame" disabled="{{isPlaying}}">开始游戏</button>
+        <button class="btn pause-btn" bindtap="togglePause" disabled="{{!isPlaying}}">{{paused ? '继续' : '暂停'}}</button>
+        <button class="btn reset-btn" bindtap="resetGame">重置</button>
+      </view>
+    </view>
+  </view>
+  
+  <view class="controls">
+    <view class="control-title">操作说明</view>
+    <view class="control-text">点击方向按钮控制方块移动</view>
+  </view>
+  
+  <!-- 移动端虚拟手柄 -->
+  <view class="virtual-controls" wx:if="{{isPlaying && !paused}}">
+    <view class="control-row">
+      <button class="control-btn" bindtap="rotate">↻</button>
+    </view>
+    <view class="control-row">
+      <button class="control-btn" bindtap="moveLeft">←</button>
+      <button class="control-btn" bindtap="drop">↓</button>
+      <button class="control-btn" bindtap="moveRight">→</button>
+    </view>
+    <view class="control-row">
+      <button class="control-btn large" bindtap="hardDrop">⤓</button>
+    </view>
+  </view>
+</view>

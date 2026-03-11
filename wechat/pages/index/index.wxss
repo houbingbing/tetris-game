@@ -1,0 +1,174 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  min-height: 100vh;
+}
+
+.game-wrapper {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.game-canvas {
+  border: 3px solid #00d4ff;
+  border-radius: 10rpx;
+  box-shadow: 0 0 20rpx rgba(0, 212, 255, 0.3);
+  background: #0a0a1a;
+}
+
+.info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+  min-width: 150rpx;
+}
+
+.score-box, .level-box, .lines-box, .next-piece {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15rpx;
+  border-radius: 10rpx;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.label {
+  font-size: 24rpx;
+  color: #00d4ff;
+  margin-bottom: 5rpx;
+}
+
+.value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.next-canvas {
+  background: #0a0a1a;
+  border: 2px solid #00d4ff;
+  border-radius: 5rpx;
+  margin-top: 10rpx;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.btn {
+  padding: 12rpx 24rpx;
+  font-size: 28rpx;
+  border: none;
+  border-radius: 8rpx;
+  font-weight: bold;
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  color: #fff;
+}
+
+.pause-btn {
+  background: linear-gradient(135deg, #ff9800, #f57c00);
+  color: #fff;
+}
+
+.reset-btn {
+  background: linear-gradient(135deg, #e91e63, #c2185b);
+  color: #fff;
+}
+
+.controls {
+  margin-top: 20rpx;
+  padding: 15rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10rpx;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  text-align: center;
+}
+
+.control-title {
+  font-size: 28rpx;
+  color: #00d4ff;
+  margin-bottom: 10rpx;
+}
+
+.control-text {
+  font-size: 24rpx;
+  color: #aaa;
+}
+
+/* 虚拟手柄 */
+.virtual-controls {
+  margin-top: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.control-row {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+}
+
+.control-btn {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: rgba(0, 212, 255, 0.2);
+  border: 2px solid #00d4ff;
+  color: #00d4ff;
+  font-size: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.control-btn.large {
+  width: 120rpx;
+  height: 120rpx;
+  font-size: 48rpx;
+  background: rgba(255, 152, 0, 0.2);
+  border-color: #ff9800;
+  color: #ff9800;
+}
+
+.control-btn:active {
+  background: rgba(0, 212, 255, 0.4);
+}
+
+/* 移动端适配 */
+@media (max-width: 600px) {
+  .game-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .game-canvas {
+    width: 250px;
+    height: 500px;
+  }
+  
+  .info-panel {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .score-box, .level-box, .lines-box {
+    min-width: 80rpx;
+    padding: 10rpx;
+  }
+}
